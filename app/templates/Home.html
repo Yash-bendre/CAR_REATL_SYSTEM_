@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Home Page{% endblock %}
+{% block content %}
+
+<div class="your-cars">
+    <h2>Available Cars</h2>
+    <table class="car-details">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Car Model</th>
+                <th>Car Brand</th>
+                <th>Price (Per Day)</th>
+                <th>Available</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for car in cars %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ car.model }}</td>
+                <td>{{ car.brand }}</td>
+                <td>{{ car.price_per_day }}</td>
+                <td>
+                    <span class="badge {% if car.available %}badge-success{% else %}badge-danger{% endif %}">
+                        {{ 'Yes' if car.available else 'No' }}
+                    </span>
+                </td>
+                <td>
+                    <form method="POST" 
+                          action="{{ url_for('car.return_car' if not car.available else 'car.book_car', car_id=car.id) }}">
+                        <button class="btn" type="submit">
+                            {{ 'Book' if car.available else 'Return' }}
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

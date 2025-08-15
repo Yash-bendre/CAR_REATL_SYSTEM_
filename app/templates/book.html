@@ -1,0 +1,13 @@
+{%extends 'base.html'%}
+{%block title %}Booking-Page{%endblock%}
+{%block content%}
+
+<div class="bookcar">
+    <h2>Book {{car.model}} {{car.brand}}</h2>
+    <form method="POST">
+        Name : <input type="text" placeholder="Enter Your name" name="name" required>
+        days : <input type="number" name="days" placeholder="Enter Days Number" required>
+        <button type="submit">Book</button>
+    </form>
+</div>
+{%endblock%}
